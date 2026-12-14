@@ -12,7 +12,7 @@ source:
   sha256: {{ sha256 }}
 
 build:
-  number: 2
+  number: 3
   # Python 3.13 removed C-API calls VMD still uses (PyEval_CallObject,
   # PySys_AddWarnOption). Re-enable once fixed upstream in vmd-python.
   skip: true  # [win or py>=313]
@@ -37,7 +37,11 @@ requirements:
     - numpy
     - tk
     - setuptools
-    - sqlite
+    # Temporary: libsqlite 3.55 only has icu 79 (or no-icu) builds while the
+    # icu 79 migration is in progress, and its run_exports would make that the
+    # runtime floor. Remove once the migration is done:
+    # https://github.com/conda-forge/vmd-python-feedstock/issues/55
+    - sqlite <3.55
 
   run:
     - python
