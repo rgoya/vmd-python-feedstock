@@ -37,11 +37,7 @@ requirements:
     - numpy
     - tk
     - setuptools
-    # Temporary: libsqlite 3.55 only has icu 79 (or no-icu) builds while the
-    # icu 79 migration is in progress, and its run_exports would make that the
-    # runtime floor. Remove once the migration is done:
-    # https://github.com/conda-forge/vmd-python-feedstock/issues/55
-    - sqlite <3.55
+    - sqlite
 
   run:
     - python
